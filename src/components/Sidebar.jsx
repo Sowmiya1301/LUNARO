@@ -1,0 +1,65 @@
+import { useState } from "react";
+import { navItems } from "../data/navItems";
+import { FiSettings, FiLogOut } from "react-icons/fi";
+
+function Sidebar() {
+  const [active, setActive] = useState("dashboard");
+  return (
+    <aside className="flex flex-col h-screen w-70 border-r border-line bg-white px-5 py-6">
+      {/* logo Name */}
+      <div className="flex flex-col items-center text-center gap-1">
+        <h1 className="text-xl font-extrabold tracking-wide leading-none text-primary">
+          LUNARO
+        </h1>
+        <p className="mt-1 text-[11px] text-ink-muted">
+          Small Steps. Greater things
+        </p>
+      </div>
+
+      {/* menu */}
+      <p className="mb-2 mt-8 font-semibold tracking-widest text-ink-faint">
+        Menu
+      </p>
+      <nav>
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = active === item.id;
+
+          return (
+            <button
+              key={item.id}
+              onClick={() => setActive(item.id)}
+              className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-[15px] transition-colors ${
+                isActive
+                  ? "bg-primary-soft font-semibold text-primary"
+                  : "font-medium text-ink-muted hover:bg-app"
+              }`}
+            >
+              <Icon size={20} />
+              <span>{item.label}</span>
+              {item.badge && (
+                <span className="ml-auto rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-white">
+                  {item.badge}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* bottom */}
+      <div className="mt-auto flex flex-col gap-1">
+        <button className="flex items-center gap-3 rounded-xl px-3.5 py-3 text-[15px] font-medium text-ink-muted hover:bg-app ">
+          <FiSettings size={20} />
+          Settings
+        </button>
+        <button className="flex items-center gap-3 rounded-xl px-3.5 py-3 text-[15px] font-medium text-danger hover:bg-red-50">
+          <FiLogOut size={20} />
+          Log out
+        </button>
+      </div>
+    </aside>
+  );
+}
+
+export default Sidebar;
