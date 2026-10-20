@@ -1,0 +1,66 @@
+import React, { useEffect, useState } from "react";
+import { FiSearch, FiBell, FiPlus, FiChevronDown } from "react-icons/fi";
+
+function Header() {
+  const [now, setNow] = useState(new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(newDate()), 60000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const time = now.toLocaleTimeString("en-us", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  const date = now.toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+  return (
+    <header className="flex h[72px] items-center gap-5 border-b border-line bg-white px-8">
+      {/* search */}
+      <div className="flex h-[46px] w-[440px] items-center gap-3 border rounded-full border-line px-4 ">
+        <FiSearch size={20} className="text-ink-muted" />
+        <input
+          type="text"
+          placeholder="Find task or projects"
+          className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-ink-faint"
+        />
+      </div>
+
+      {/* Time and date */}
+      <div className="ml-auto text-right">
+        <p className="text-lg font-bold leading-tight text-ink">{time}</p>
+        <p className="text-xs font-medium text-ink-muted">{date}</p>
+      </div>
+      {/* Notification */}
+      <div className="h-9 w-px bg-line" />
+      <button className="relative flex h-[46px] w-[46px] items-center justify-center rounded-full border border-line text-ink">
+        <FiBell size={20} />
+        <span className="absolute right-3 top-2.5 h-2 w-2 rounded-full bg-danger ring-2 ring-white" />
+      </button>
+
+      {/* New Task */}
+      {/* <button className="flex items-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white hover:opacity-90">
+        <FiPlus size={18} />
+        New Task
+      </button> */}
+      {/* Profile */}
+      <div className="flex items-center gap-2.5">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-orange text-sm font-semibold text-white">
+          MP
+        </div>
+        <div className="leading-tight">
+          <p className="text-sm font-semibold text-ink">Miya Perera</p>
+          <p className="text-xs text-ink-muted">Developer</p>
+        </div>
+        <FiChevronDown size={18} className="text-ink-muted" />
+      </div>
+    </header>
+  );
+}
+
+export default Header;
