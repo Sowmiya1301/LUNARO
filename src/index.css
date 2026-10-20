@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+
+  --color-primary: #1d5bff;
+  --color-primary-soft: #dce8ff;
+  --color-app: #f5f6fa;
+  --color-ink: #101828;
+  --color-ink-muted: #667085;
+  --color-ink-faint: #a0a7b4;
+  --color-line: #e7e9ee;
+  --color-orange: #ff5a2c;
+  --color-purple: #7b5cfa;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+}
