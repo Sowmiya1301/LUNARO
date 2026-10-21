@@ -1,11 +1,12 @@
-import React from "react";
-import { FiCheckSquare } from "react-icons/fi";
+import { FiCheckSquare, FiPlus } from "react-icons/fi";
 import { stats } from "../data/stats";
 import StatCard from "../components/StatCard";
+import { projects } from "../data/projects";
+import ProjectCard from "../components/ProjectCard";
 
 function Dashboard() {
   return (
-    <div className="p-8 flex flex-col gap-6">
+    <div className="px-8 flex flex-col gap-6">
       {/* greeting */}
       <div className="flex items-center justify-between">
         <div>
@@ -27,6 +28,27 @@ function Dashboard() {
           <StatCard key={stat.id} {...stat} />
         ))}
       </div>
+      <section>
+        <div className="mb-3.5 flex items-center justify-between">
+          <div>
+            <h3 className="text-lg font-bold text-ink">Projects</h3>
+            <p className="text-[13px] text-ink-muted">
+              You have{" "}
+              <span className="font-bold text-primary">{projects.length}</span>{" "}
+              Projects
+            </p>
+          </div>
+          <button className="flex items-center gap-1.5 rounded-xl bg-primary-soft px-4 py-2.5 text-sm font-semibold text-primary">
+            <FiPlus size={16} />
+            Add
+          </button>
+        </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {projects.map((project) => (
+            <ProjectCard key={project.id} {...project} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

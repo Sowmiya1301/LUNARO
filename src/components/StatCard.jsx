@@ -2,7 +2,7 @@ function StatCard({ label, value, icon: Icon, color }) {
   return (
     <div className="flex items-center w-full gap-3.5 rounded-2xl border border-line bg-white p-4">
       <div
-        className={`flex h-[46px] w-[46px] items-center justify-center rounded-xl ${color}`}
+        className={`flex h-11.5 w-11.5 items-center justify-center rounded-xl ${color}`}
       >
         <Icon size={22} />
       </div>
