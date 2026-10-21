@@ -3,6 +3,7 @@ import { stats } from "../data/stats";
 import StatCard from "../components/StatCard";
 import { projects } from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
+import Calendar from "../components/Calender";
 
 function Dashboard() {
   return (
@@ -49,6 +50,9 @@ function Dashboard() {
           ))}
         </div>
       </section>
+      <div>
+        <Calendar />
+      </div>
     </div>
   );
 }

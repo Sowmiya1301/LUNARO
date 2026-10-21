@@ -8,9 +8,7 @@ function StatCard({ label, value, icon: Icon, color }) {
       </div>
       <div className="text-[13px] font-medium text-ink-muted">
         <p>{label}</p>
-        <p className="text-[26px] font-bold leading-tight text-pink-400">
-          {value}
-        </p>
+        <p className="text-[26px] font-bold leading-tight text-ink">{value}</p>
       </div>
     </div>
   );

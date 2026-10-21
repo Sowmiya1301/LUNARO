@@ -1,0 +1,58 @@
+export const tasks = [
+  {
+    id: 1,
+    title: "Fix login bug",
+    projects: "Task managment App",
+    color: "bg-primary",
+    dueDate: "2026-10-19",
+  },
+  {
+    id: 2,
+    title: "Client Review",
+    projects: "Portfolio",
+    color: "bg-purple",
+    dueDate: "2026-10-20",
+  },
+  {
+    id: 3,
+    title: "Ideation Session",
+    projects: "Mobile App",
+    color: "bg-neutral-700",
+    dueDate: "2026-10-20",
+  },
+  {
+    id: 4,
+    title: "Design dashboard UI",
+    projects: "Task managment App",
+    color: "bg-orange",
+    dueDate: "2026-10-21",
+  },
+  {
+    id: 5,
+    title: "API testing",
+    projects: "Task managment App",
+    color: "bg-primary",
+    dueDate: "2026-10-21",
+  },
+  {
+    id: 6,
+    title: "Auth endpoints",
+    projects: "Task managment App",
+    color: "bg-primary",
+    dueDate: "2026-10-22",
+  },
+  {
+    id: 7,
+    title: "Project demo",
+    projects: "Portfolio",
+    color: "bg-purple",
+    dueDate: "2026-10-23",
+  },
+  {
+    id: 8,
+    title: "Write README",
+    projects: "Marketing",
+    color: "bg-emerald-600",
+    dueDate: "2026-10-23",
+  },
+];
