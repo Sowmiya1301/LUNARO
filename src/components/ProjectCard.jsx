@@ -15,7 +15,7 @@ function ProjectCard({ title, color, progress, due, tasks }) {
         {Array.from({ length: TOTAL_SEGMENTS }).map((_, i) => (
           <div
             key={i}
-            className={`h-[5px] flex-1 rounded-full bg-white ${i < filled ? "" : "opacity-35"}`}
+            className={`h-1.25 flex-1 rounded-full bg-white ${i < filled ? "" : "opacity-35"}`}
           />
         ))}
       </div>
