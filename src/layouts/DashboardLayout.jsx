@@ -9,7 +9,7 @@ function DashboardLayout() {
       <Sidebar />
       <div className="flex flex-1 flex-col">
         <Header />
-        <main className="flex-1 pt-8">
+        <main className="flex-1 pt-5">
           <Outlet />
         </main>
       </div>

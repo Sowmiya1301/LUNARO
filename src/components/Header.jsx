@@ -20,9 +20,9 @@ function Header() {
     month: "long",
   });
   return (
-    <header className="flex h[72px] items-center gap-5 border-b border-line bg-white px-8">
+    <header className="flex h[72px] p-2 items-center gap-5 border-b border-line bg-white px-8">
       {/* search */}
-      <div className="flex h-[46px] w-[440px] items-center gap-3 border rounded-full border-line px-4 ">
+      <div className="flex h-[46px] w-[440px] items-center gap-3 border rounded-xl border-line px-4 ">
         <FiSearch size={20} className="text-ink-muted" />
         <input
           type="text"
