@@ -1,9 +1,13 @@
 import { useState } from "react";
 import { navItems } from "../data/navItems";
 import { FiSettings, FiLogOut } from "react-icons/fi";
+import { useTasks } from "../context/TasksContext";
+import { NavLink } from "react-router-dom";
 
 function Sidebar() {
   const [active, setActive] = useState("dashboard");
+  const { todayTasks } = useTasks();
+  const todayOpen = todayTasks.filter((t) => t.status !== "Completed").length;
   return (
     <aside className="flex flex-col h-screen w-70 border-r border-line bg-white px-5 py-6">
       {/* logo Name */}
@@ -25,27 +29,27 @@ function Sidebar() {
       <nav className="flex flex-col gap-1">
         {navItems.map((item) => {
           const Icon = item.icon;
-          const isActive = active === item.id;
-
           return (
-            <button
+            <NavLink
               key={item.id}
-              onClick={() => setActive(item.id)}
-              className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left text-[15px] transition-colors ${
-                isActive
-                  ? "bg-primary-soft font-semibold text-primary"
-                  : "font-medium text-ink-muted hover:bg-app"
-              }`}
+              to={item.path}
+              end={item.path === "/"}
+              className={({ isActive }) =>
+                `flex items-center gap-3 rounded-xl px-3.5 py-3 text-[15px] transition-colors ${
+                  isActive
+                    ? "bg-primary-soft font-semibold text-primary"
+                    : "font-medium text-ink-muted hover:bg-app"
+                }`
+              }
             >
               <Icon size={20} />
               <span>{item.label}</span>
-
-              {item.badge && (
+              {item.id === "today" && todayOpen > 0 && (
                 <span className="ml-auto rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-white">
-                  {item.badge}
+                  {todayOpen}
                 </span>
               )}
-            </button>
+            </NavLink>
           );
         })}
       </nav>

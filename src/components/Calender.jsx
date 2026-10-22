@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { tasks } from "../data/tasks";
+import { useTasks } from "../context/TasksContext";
 
 // 'YYYY-MM-DD'  LOCAL timezone
 const toKey = (date) => date.toLocaleDateString("en-CA");
@@ -15,6 +16,7 @@ function getMonday(date) {
 function Calendar() {
   const [weekStart, setWeekStart] = useState(() => getMonday(new Date()));
   const todayKey = toKey(new Date());
+  const { tasks } = useTasks();
 
   const days = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(weekStart);

@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { FiChevronDown, FiX } from "react-icons/fi";
+import { useTasks } from "../context/TasksContext";
 
 const emptyForm = {
   title: "",
@@ -45,9 +46,10 @@ function Select({ options, placeholder, ...props }) {
   );
 }
 
-function TaskModel({ onClose }) {
-  const [form, setForm] = useState(emptyForm);
+function TaskModel({ onClose, defaultDate = "" }) {
+  const [form, setForm] = useState({ ...emptyForm, dueDate: defaultDate });
   const [error, setError] = useState("");
+  const { addTask } = useTasks();
 
   //   close if click esc key
   useEffect(() => {
@@ -65,7 +67,7 @@ function TaskModel({ onClose }) {
     if (!form.title.trim()) {
       setError("Task title is required");
     }
-    console.log("New task:", form);
+    addTask(form);
     onClose();
   };
   return (

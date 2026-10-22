@@ -4,8 +4,10 @@ import StatCard from "../components/StatCard";
 import { projects } from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
 import Calendar from "../components/Calender";
+import { useState } from "react";
 
 function Dashboard() {
+  const [showToday, setShowToday] = useState(false);
   return (
     <div className="px-8 flex flex-col gap-6">
       {/* greeting */}
@@ -18,7 +20,10 @@ function Dashboard() {
             You have 7 tasks due today and 4 overdue
           </p>
         </div>
-        <button className="flex items-center  gap-2 rounded-xl border border-line bg-primary px-4 py-2.5 text-sm font-semibold text-white">
+        <button
+          className="flex items-center  gap-2 rounded-xl border border-line bg-primary px-4 py-2.5 text-sm font-semibold text-white"
+          onClick={() => setShowToday(true)}
+        >
           <FiCheckSquare size={18} className="text-white" />
           {/*Today's Task */}
           Today&apos;s Task
