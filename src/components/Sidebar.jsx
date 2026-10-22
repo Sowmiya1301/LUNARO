@@ -21,7 +21,8 @@ function Sidebar() {
       <p className="mb-2 mt-8 font-semibold tracking-widest text-ink-faint">
         Menu
       </p>
-      <nav>
+
+      <nav className="flex flex-col gap-1">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = active === item.id;
@@ -30,7 +31,7 @@ function Sidebar() {
             <button
               key={item.id}
               onClick={() => setActive(item.id)}
-              className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-[15px] transition-colors ${
+              className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left text-[15px] transition-colors ${
                 isActive
                   ? "bg-primary-soft font-semibold text-primary"
                   : "font-medium text-ink-muted hover:bg-app"
@@ -38,6 +39,7 @@ function Sidebar() {
             >
               <Icon size={20} />
               <span>{item.label}</span>
+
               {item.badge && (
                 <span className="ml-auto rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-white">
                   {item.badge}
