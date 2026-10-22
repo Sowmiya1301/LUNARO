@@ -5,6 +5,7 @@ import { projects } from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
 import Calendar from "../components/Calender";
 import { useState } from "react";
+import TodayPanel from "../components/TodayPanel";
 
 function Dashboard() {
   const [showToday, setShowToday] = useState(false);
@@ -58,6 +59,7 @@ function Dashboard() {
       <div>
         <Calendar />
       </div>
+      {showToday && <TodayPanel onClose={() => setShowToday(false)} />}
     </div>
   );
 }

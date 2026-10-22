@@ -22,7 +22,6 @@ export function TasksProvider({ children }) {
       {
         id: Date.now(),
         color: "bg-primary",
-        time: "",
         ...form,
         project: form.project || "No project",
       },

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { FiChevronDown, FiX } from "react-icons/fi";
 import { useTasks } from "../context/TasksContext";
+import { projects } from "../data/projects";
 
 const emptyForm = {
   title: "",
-  desctiption: "",
+  description: "",
   project: "",
   priority: "Medium",
   status: "Pending",
@@ -19,7 +20,6 @@ function Field({ label, required, children }) {
   return (
     <label className="flex flex-col gap-2">
       <span className="text-[13px] font-semibold text-ink">
-        {label}
         {label} {required && <span className="text-danger">*</span>}
       </span>
       {children}
@@ -66,6 +66,7 @@ function TaskModel({ onClose, defaultDate = "" }) {
     e.preventDefault();
     if (!form.title.trim()) {
       setError("Task title is required");
+      return;
     }
     addTask(form);
     onClose();
@@ -92,9 +93,9 @@ function TaskModel({ onClose, defaultDate = "" }) {
               Fil in the details below to add a task
             </p>
           </div>
-          <button className="flex h-10 w-10 items-center justify-center rounded-xl border border-line">
+          {/* <button className="flex h-10 w-10 items-center justify-center rounded-xl border border-line">
             <FiX size={18} />
-          </button>
+          </button> */}
         </div>
 
         <Field label="Task Title" required>
@@ -114,7 +115,7 @@ function TaskModel({ onClose, defaultDate = "" }) {
         <Field label="Description">
           <textarea
             name="description"
-            value={form.desctiption}
+            value={form.description}
             onChange={handleChange}
             placeholder="Add more details (Optional)"
             rows={3}

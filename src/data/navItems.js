@@ -13,5 +13,5 @@ export const navItems = [
   { id: "today", label: "Today's Task", icon: FiCheckSquare, path: "/today" },
   { id: "tasks", label: "All Tasks", icon: FiList, path: "/tasks" },
   { id: "calendar", label: "Calendar", icon: FiCalendar, path: "/calendar" },
-  { id: "team", label: "Team", icon: FiUsers },
+  { id: "team", label: "Team", icon: FiUsers, path: "/team" },
 ];

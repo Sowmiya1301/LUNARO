@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { FiX, FiCheckCircle } from "react-icons/fi";
 import { useTasks } from "../context/TasksContext";
 import TaskItem from "./TaskItem";
+import Calendar from "./Calender";
 
 function TodayPanel({ onClose }) {
   const { todayTasks, toggleTask } = useTasks();

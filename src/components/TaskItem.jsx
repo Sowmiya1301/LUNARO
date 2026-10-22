@@ -36,12 +36,12 @@ function TaskItem({ task, onToggle }) {
           >
             {task.priority}
           </span>
-          {task.time && (
+          {/* {task.time && (
             <span className="flex items-center gap-1 text-xs font-medium text-ink-faint">
               <FiClock size={13} />
               {task.time}
             </span>
-          )}
+          )} */}
         </div>
       </div>
     </div>
