@@ -6,9 +6,24 @@ import ProjectCard from "../components/ProjectCard";
 import Calendar from "../components/Calender";
 import { useState } from "react";
 import TodayPanel from "../components/TodayPanel";
+import { useTasks } from "../context/TasksContext";
+import { toKey } from "../utils/date";
 
 function Dashboard() {
   const [showToday, setShowToday] = useState(false);
+  const { tasks, todayTasks } = useTasks();
+
+  const counts = {
+    total: tasks.length,
+    pending: tasks.filter((t) => t.status === "Pending").length,
+    progress: tasks.filter((t) => "In progress").length,
+    overdue: tasks.filter(
+      (t) => t.status !== "Completed" && t.dueDate < toKey(),
+    ).length,
+    completed: tasks.filter((t) => t.status === "Completed").length,
+  };
+  const openToday = todayTasks.filter((t) => t.status !== "Completed").length;
+
   return (
     <div className="px-8 flex flex-col gap-6">
       {/* greeting */}
@@ -18,7 +33,7 @@ function Dashboard() {
             Good Morning, meow
           </h2>
           <p className="mt-1 text-sm font-medium text-ink-muted">
-            You have 7 tasks due today and 4 overdue
+            You have {openToday} tasks due today and {counts.overdue} overdue
           </p>
         </div>
         <button
@@ -32,7 +47,7 @@ function Dashboard() {
       </div>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-5">
         {stats.map((stat) => (
-          <StatCard key={stat.id} {...stat} />
+          <StatCard key={stat.id} {...stat} value={counts[stat.id]} />
         ))}
       </div>
       <section>
