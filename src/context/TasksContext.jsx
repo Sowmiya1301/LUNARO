@@ -29,8 +29,18 @@ export function TasksProvider({ children }) {
 
   const todayTasks = tasks.filter((t) => t.dueDate === toKey());
 
+  const updateTask = (id, changes) =>
+    setTasks((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, ...changes } : t)),
+    );
+
+  const deleteTask = (id) =>
+    setTasks((prev) => prev.filter((t) => t.id !== id));
+
   return (
-    <TasksContext.Provider value={{ tasks, todayTasks, toggleTask, addTask }}>
+    <TasksContext.Provider
+      value={{ tasks, todayTasks, toggleTask, addTask, updateTask, deleteTask }}
+    >
       {children}
     </TasksContext.Provider>
   );

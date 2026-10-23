@@ -12,6 +12,15 @@ const emptyForm = {
   dueDate: "",
 };
 
+const fromTask = (t) => ({
+  title: t.title,
+  description: t.description || "",
+  project: t.project === "No project" ? "" : t.project,
+  priority: t.priority,
+  status: t.status,
+  dueDate: t.dueDate,
+});
+
 const inputClass =
   "w-full rounded-xl border border-line bg-[#f8f9fc] px-3.5 py-3 text-sm font-medium text-ink outline-none placeholder:text-ink-faint focus:border-primary focus:ring-1 focus:ring-primary";
 
@@ -46,10 +55,13 @@ function Select({ options, placeholder, ...props }) {
   );
 }
 
-function TaskModel({ onClose, defaultDate = "" }) {
-  const [form, setForm] = useState({ ...emptyForm, dueDate: defaultDate });
+function TaskModel({ onClose, defaultDate = "", task = null }) {
+  const isEdit = Boolean(task);
+  const [form, setForm] = useState(
+    task ? fromTask(task) : { ...emptyForm, dueDate: defaultDate },
+  );
   const [error, setError] = useState("");
-  const { addTask } = useTasks();
+  const { addTask, updateTask } = useTasks();
 
   //   close if click esc key
   useEffect(() => {
@@ -68,7 +80,9 @@ function TaskModel({ onClose, defaultDate = "" }) {
       setError("Task title is required");
       return;
     }
-    addTask(form);
+    if (isEdit)
+      updateTask(task.id, { ...form, project: form.project || "No project" });
+    else addTask(form);
     onClose();
   };
   return (
@@ -87,10 +101,12 @@ function TaskModel({ onClose, defaultDate = "" }) {
         <div className="flex items-start justify-between">
           <div>
             <h2 className="text-[22px] font-extrabold text-ink">
-              Create New Task
+              {isEdit ? "Edit Task" : "Create New Task"}
             </h2>
             <p className="mt-1 text-[13px] font-medium text-ink-muted">
-              Fil in the details below to add a task
+              {isEdit
+                ? "Update the details below."
+                : "Fill in the details below to add a task."}
             </p>
           </div>
           {/* <button className="flex h-10 w-10 items-center justify-center rounded-xl border border-line">
@@ -171,7 +187,7 @@ function TaskModel({ onClose, defaultDate = "" }) {
             type="submit"
             className="rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white hover:opacity-90"
           >
-            Save Task
+            {isEdit ? "Save Changes" : "Save Task"}
           </button>
         </div>
       </form>

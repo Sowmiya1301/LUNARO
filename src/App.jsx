@@ -3,6 +3,7 @@ import DashboardLayout from "./layouts/DashboardLayout";
 import Dashboard from "./pages/Dashboard";
 import TodayTasks from "./pages/TodayTasks";
 import ComingSoon from "./pages/ComingSoon";
+import AllTasks from "./pages/AllTasks";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
         <Route path="/" element={<Dashboard />} />
         <Route path="/today" element={<TodayTasks />} />
         <Route path="*" element={<ComingSoon />} />
+        <Route path="/tasks" element={<AllTasks />} />
       </Route>
     </Routes>
   );
