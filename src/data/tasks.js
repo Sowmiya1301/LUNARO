@@ -105,4 +105,23 @@ export const tasks = [
     time: "",
     color: "bg-purple",
   },
+
+  {
+    id: 11,
+    title: "Write first blog post",
+    project: "Personal Blog",
+    priority: "Medium",
+    status: "Completed",
+    dueDate: day(-10),
+    color: "bg-emerald-600",
+  },
+  {
+    id: 12,
+    title: "Set up blog layout",
+    project: "Personal Blog",
+    priority: "Low",
+    status: "Completed",
+    dueDate: day(-12),
+    color: "bg-emerald-600",
+  },
 ];

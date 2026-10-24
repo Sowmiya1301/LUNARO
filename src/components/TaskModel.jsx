@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { FiChevronDown, FiX } from "react-icons/fi";
 import { useTasks } from "../context/TasksContext";
-import { projects } from "../data/projects";
+import { useProjects } from "../context/ProjectsContext";
+import { Field, inputClass } from "./FormParts";
 
 const emptyForm = {
   title: "",
@@ -20,21 +21,6 @@ const fromTask = (t) => ({
   status: t.status,
   dueDate: t.dueDate,
 });
-
-const inputClass =
-  "w-full rounded-xl border border-line bg-[#f8f9fc] px-3.5 py-3 text-sm font-medium text-ink outline-none placeholder:text-ink-faint focus:border-primary focus:ring-1 focus:ring-primary";
-
-// component composition
-function Field({ label, required, children }) {
-  return (
-    <label className="flex flex-col gap-2">
-      <span className="text-[13px] font-semibold text-ink">
-        {label} {required && <span className="text-danger">*</span>}
-      </span>
-      {children}
-    </label>
-  );
-}
 
 function Select({ options, placeholder, ...props }) {
   return (
@@ -56,6 +42,8 @@ function Select({ options, placeholder, ...props }) {
 }
 
 function TaskModel({ onClose, defaultDate = "", task = null }) {
+  const { projects } = useProjects();
+
   const isEdit = Boolean(task);
   const [form, setForm] = useState(
     task ? fromTask(task) : { ...emptyForm, dueDate: defaultDate },

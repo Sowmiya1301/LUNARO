@@ -22,14 +22,14 @@ function Header() {
   return (
     <header className="flex h-18 p-2 items-center gap-5 border-b border-line bg-white px-8">
       {/* search */}
-      <div className="flex h-11.5 w-110 items-center gap-3 border rounded-xl border-line px-4 ">
+      {/* <div className="flex h-11.5 w-110 items-center gap-3 border rounded-xl border-line px-4 ">
         <FiSearch size={20} className="text-ink-muted" />
         <input
           type="text"
           placeholder="Find task or projects"
           className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-ink-faint"
         />
-      </div>
+      </div> */}
 
       {/* Time and date */}
       <div className="ml-auto text-right">
@@ -50,7 +50,7 @@ function Header() {
       </button> */}
       {/* Profile */}
       <div className="flex items-center gap-2.5">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-orange text-sm font-semibold text-white">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white">
           MP
         </div>
         <div className="leading-tight">

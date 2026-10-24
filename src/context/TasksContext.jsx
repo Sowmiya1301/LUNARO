@@ -1,6 +1,7 @@
 import { createContext, useContext, useState } from "react";
 import { tasks as initialTasks } from "../data/tasks";
 import { toKey } from "../utils/date";
+import { projects } from "../data/projects";
 
 const TasksContext = createContext(null);
 
@@ -36,6 +37,11 @@ export function TasksProvider({ children }) {
 
   const deleteTask = (id) =>
     setTasks((prev) => prev.filter((t) => t.id !== id));
+
+  const renameTaskProject = (oldName, newName) =>
+    setTasks((prev) =>
+      prev.map((t) => (t.project === oldName ? { ...t, project: newName } : t)),
+    );
 
   return (
     <TasksContext.Provider

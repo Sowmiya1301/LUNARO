@@ -1,34 +1,19 @@
 import { useState } from "react";
-import { FiPlus, FiSearch, FiChevronDown } from "react-icons/fi";
+import { FiPlus, FiSearch } from "react-icons/fi";
 import { useTasks } from "../context/TasksContext";
-import { projects } from "../data/projects";
+import { useProjects } from "../context/ProjectsContext";
 import { toKey } from "../utils/date";
 import { ROW_GRID } from "../utils/taskStyles";
 import TaskRow from "../components/TaskRow";
 import TaskModal from "../components/TaskModel";
 import ConfirmDialog from "../components/ConfirmDialog";
+import { FilterSelect } from "../components/FormParts";
 
 const TABS = ["All", "Pending", "In Progress", "Completed", "Overdue"];
 
-function FilterSelect({ value, onChange, children }) {
-  return (
-    <div className="relative ">
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="h-11 appearance-none rounded-xl border border-line bg-white pl-4 pr-10 text-sm font-medium text-ink-muted outline-none focus:border-primary"
-      >
-        {children}
-      </select>
-      <FiChevronDown
-        size={16}
-        className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-muted"
-      />
-    </div>
-  );
-}
-
 function AllTasks() {
+  const { projects } = useProjects();
+
   const { tasks, toggleTask, deleteTask } = useTasks();
 
   // the user's choices (this is all we store)

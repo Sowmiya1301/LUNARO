@@ -1,17 +1,21 @@
 import { FiCheckSquare, FiPlus } from "react-icons/fi";
 import { stats } from "../data/stats";
 import StatCard from "../components/StatCard";
-import { projects } from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
 import Calendar from "../components/Calender";
 import { useState } from "react";
 import TodayPanel from "../components/TodayPanel";
 import { useTasks } from "../context/TasksContext";
 import { toKey } from "../utils/date";
+import { useProjects } from "../context/ProjectsContext";
+import { Link } from "react-router-dom";
 
 function Dashboard() {
   const [showToday, setShowToday] = useState(false);
   const { tasks, todayTasks } = useTasks();
+
+  const { projects } = useProjects();
+  const [showProjectModal, setShowProjectModal] = useState(false);
 
   const counts = {
     total: tasks.length,
@@ -60,20 +64,38 @@ function Dashboard() {
               Projects
             </p>
           </div>
-          <button className="flex items-center gap-1.5 rounded-xl bg-primary-soft px-4 py-2.5 text-sm font-semibold text-primary">
-            <FiPlus size={16} />
-            Add
-          </button>
+          <div className="flex items-center gap-4">
+            <Link
+              to="/projects"
+              className="text-[13px] font-semibold text-primary"
+            >
+              View all
+            </Link>
+            <button
+              onClick={() => setShowProjectModal(true)}
+              className="...your Add button classes..."
+            >
+              <FiPlus size={16} />
+              Add
+            </button>
+          </div>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} {...project} />
+          {projects.slice(0, 4).map((project) => (
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
       </section>
       <div>
         <Calendar />
       </div>
+      {projects.slice(0, 4).map((project) => (
+        <ProjectCard key={project.id} project={project} />
+      ))}
+      ...
+      {showProjectModal && (
+        <ProjectModal onClose={() => setShowProjectModal(false)} />
+      )}
       {showToday && <TodayPanel onClose={() => setShowToday(false)} />}
     </div>
   );
