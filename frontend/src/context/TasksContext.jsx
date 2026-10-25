@@ -45,7 +45,15 @@ export function TasksProvider({ children }) {
 
   return (
     <TasksContext.Provider
-      value={{ tasks, todayTasks, toggleTask, addTask, updateTask, deleteTask }}
+      value={{
+        tasks,
+        todayTasks,
+        toggleTask,
+        addTask,
+        updateTask,
+        deleteTask,
+        renameTaskProject,
+      }}
     >
       {children}
     </TasksContext.Provider>

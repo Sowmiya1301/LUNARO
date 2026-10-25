@@ -9,6 +9,7 @@ import { useTasks } from "../context/TasksContext";
 import { toKey } from "../utils/date";
 import { useProjects } from "../context/ProjectsContext";
 import { Link } from "react-router-dom";
+import ProjectModal from "../components/ProjectModal";
 
 function Dashboard() {
   const [showToday, setShowToday] = useState(false);
@@ -20,7 +21,7 @@ function Dashboard() {
   const counts = {
     total: tasks.length,
     pending: tasks.filter((t) => t.status === "Pending").length,
-    progress: tasks.filter((t) => "In progress").length,
+    progrprogress: tasks.filter((t) => t.status === "In Progress").length,
     overdue: tasks.filter(
       (t) => t.status !== "Completed" && t.dueDate < toKey(),
     ).length,
@@ -73,7 +74,7 @@ function Dashboard() {
             </Link>
             <button
               onClick={() => setShowProjectModal(true)}
-              className="...your Add button classes..."
+              className="flex items-center gap-1.5 rounded-xl bg-primary-soft px-4 py-2.5 text-sm font-semibold text-primary"
             >
               <FiPlus size={16} />
               Add
@@ -82,12 +83,7 @@ function Dashboard() {
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {projects.slice(0, 4).map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onEdit={setEditing}
-              onDelete={setDeleting}
-            />
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
       </section>
