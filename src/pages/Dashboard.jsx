@@ -82,7 +82,12 @@ function Dashboard() {
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {projects.slice(0, 4).map((project) => (
-            <ProjectCard key={project.id} project={project} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              onEdit={setEditing}
+              onDelete={setDeleting}
+            />
           ))}
         </div>
       </section>
