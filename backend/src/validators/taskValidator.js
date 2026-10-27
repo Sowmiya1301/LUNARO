@@ -1,12 +1,16 @@
 const PRIORITIES = ["Low", "Medium", "High"];
 const STATUSES = ["Pending", "In Progress", "Completed"];
 
-// returns { errors, data }, where data holds only the fields we allow
-export function validateTask(body) {
+// partial = true: used for updates, so only the fields that are sent are checked
+export function validateTask(body, { partial = false } = {}) {
   const errors = [];
+  const data = {};
 
-  const title = typeof body.title === "string" ? body.title.trim() : "";
-  if (!title) errors.push("title is required");
+  if (!partial || body.title !== undefined) {
+    const title = typeof body.title === "string" ? body.title.trim() : "";
+    if (!title) errors.push("title is required");
+    data.title = title;
+  }
 
   if (body.priority !== undefined && !PRIORITIES.includes(body.priority)) {
     errors.push(`priority must be one of: ${PRIORITIES.join(", ")}`);
@@ -18,7 +22,6 @@ export function validateTask(body) {
     errors.push("dueDate must look like 2026-10-25");
   }
 
-  const data = { title };
   for (const key of [
     "description",
     "project",

@@ -1,39 +1,12 @@
-import { randomUUID } from "node:crypto";
+import Task from "../models/Task.js";
 
-// Temporary storage
-const tasks = [
-  {
-    id: randomUUID(),
-    title: "Review pull requests",
-    description: "",
-    project: "Task Management App",
-    priority: "High",
-    status: "Completed",
-    dueDate: "2026-10-25",
-  },
-  {
-    id: randomUUID(),
-    title: "Write API documentation",
-    description: "",
-    project: "Task Management App",
-    priority: "Low",
-    status: "Pending",
-    dueDate: "2026-10-26",
-  },
-];
+export const getAllTasks = () => Task.find().sort({ createdAt: -1 });
 
-export const getAllTasks = () => tasks;
+export const getTaskById = (id) => Task.findById(id);
 
-export const createTask = (data) => {
-  const task = {
-    id: randomUUID(),
-    description: "",
-    project: "No project",
-    priority: "Medium",
-    status: "Pending",
-    dueDate: "",
-    ...data,
-  };
-  tasks.push(task);
-  return task;
-};
+export const createTask = (data) => Task.create(data);
+
+export const updateTask = (id, data) =>
+  Task.findByIdAndUpdate(id, data, { new: true, runValidators: true });
+
+export const deleteTask = (id) => Task.findByIdAndDelete(id);

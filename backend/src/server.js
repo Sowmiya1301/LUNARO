@@ -1,8 +1,15 @@
-import 'dotenv/config'
-import app from './app.js'
+import "dotenv/config";
+import app from "./app.js";
+import { connectDB } from "./config/db.js";
 
-const PORT = process.env.PORT || 5000
+const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`LUNARO API running on http://localhost:${PORT}`)
-})
+try {
+  await connectDB();
+  app.listen(PORT, () => {
+    console.log(`LUNARO API running on http://localhost:${PORT}`);
+  });
+} catch (err) {
+  console.error("Failed to start server:", err.message);
+  process.exit(1);
+}

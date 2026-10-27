@@ -4,8 +4,16 @@ export function notFound(req, res) {
     .json({ message: `Route not found: ${req.method} ${req.originalUrl}` });
 }
 
-// Express knows this is an error handler because it has FOUR parameters
 export function errorHandler(err, req, res, next) {
+  if (err.name === "CastError") {
+    return res.status(400).json({ message: "Invalid id" });
+  }
+  if (err.name === "ValidationError") {
+    return res.status(400).json({
+      message: "Validation failed",
+      errors: Object.values(err.errors).map((e) => e.message),
+    });
+  }
   console.error(err);
   res
     .status(err.status || 500)
