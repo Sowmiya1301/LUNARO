@@ -50,6 +50,7 @@ function TaskModel({ onClose, defaultDate = "", task = null }) {
   );
   const [error, setError] = useState("");
   const { addTask, updateTask } = useTasks();
+  const [saving, setSaving] = useState(false);
 
   //   close if click esc key
   useEffect(() => {
@@ -62,17 +63,6 @@ function TaskModel({ onClose, defaultDate = "", task = null }) {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!form.title.trim()) {
-      setError("Task title is required");
-      return;
-    }
-    if (isEdit)
-      updateTask(task.id, { ...form, project: form.project || "No project" });
-    else addTask(form);
-    onClose();
-  };
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-4"
@@ -173,9 +163,10 @@ function TaskModel({ onClose, defaultDate = "", task = null }) {
           </button>
           <button
             type="submit"
-            className="rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white hover:opacity-90"
+            disabled={saving}
+            className="rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60"
           >
-            {isEdit ? "Save Changes" : "Save Task"}
+            {saving ? "Saving..." : isEdit ? "Save Changes" : "Save Task"}
           </button>
         </div>
       </form>

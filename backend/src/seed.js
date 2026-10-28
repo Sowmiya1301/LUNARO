@@ -1,127 +1,113 @@
+import "dotenv/config";
+import mongoose from "mongoose";
+import Task from "./models/Task.js";
+
+// a date N days from today, as 'YYYY-MM-DD'
 const day = (offset) => {
   const d = new Date();
   d.setDate(d.getDate() + offset);
   return d.toLocaleDateString("en-CA");
 };
 
-export const tasks = [
+const tasks = [
   {
-    id: 1,
     title: "Weekly Meeting",
     project: "Marketing Website",
     priority: "Medium",
     status: "Completed",
     dueDate: day(0),
-    time: "09:00 AM",
-    color: "bg-emerald-600",
   },
   {
-    id: 2,
     title: "Review pull requests",
     project: "Task Management App",
     priority: "High",
     status: "Completed",
     dueDate: day(0),
-    time: "10:30 AM",
-    color: "bg-primary",
   },
   {
-    id: 3,
     title: "Client Review & Feedback",
     project: "Portfolio Website",
     priority: "High",
     status: "Pending",
     dueDate: day(0),
-    time: "01:00 PM",
-    color: "bg-purple",
   },
   {
-    id: 4,
     title: "Ideation Session",
     project: "Mobile App Redesign",
     priority: "Medium",
     status: "In Progress",
     dueDate: day(0),
-    time: "03:00 PM",
-    color: "bg-neutral-700",
   },
   {
-    id: 5,
     title: "Write API documentation",
     project: "Task Management App",
     priority: "Low",
     status: "Pending",
     dueDate: day(0),
-    time: "05:00 PM",
-    color: "bg-primary",
   },
   {
-    id: 6,
     title: "Deploy to staging",
     project: "Task Management App",
     priority: "Medium",
     status: "Pending",
     dueDate: day(0),
-    time: "06:00 PM",
-    color: "bg-primary",
   },
   {
-    id: 7,
     title: "Plan next sprint",
     project: "Marketing Website",
     priority: "Low",
     status: "Pending",
     dueDate: day(0),
-    time: "07:00 PM",
-    color: "bg-emerald-600",
   },
   {
-    id: 8,
     title: "Fix login bug",
     project: "Task Management App",
     priority: "High",
     status: "Completed",
     dueDate: day(-2),
-    time: "",
-    color: "bg-primary",
   },
   {
-    id: 9,
+    title: "Update project README",
+    project: "Marketing Website",
+    priority: "Low",
+    status: "Pending",
+    dueDate: day(-5),
+  },
+  {
     title: "Design dashboard UI",
     project: "Task Management App",
     priority: "Medium",
     status: "Pending",
     dueDate: day(1),
-    time: "",
-    color: "bg-orange",
   },
   {
-    id: 10,
     title: "Project demo",
     project: "Portfolio Website",
     priority: "High",
     status: "Pending",
     dueDate: day(2),
-    time: "",
-    color: "bg-purple",
   },
-
   {
-    id: 11,
     title: "Write first blog post",
     project: "Personal Blog",
     priority: "Medium",
     status: "Completed",
     dueDate: day(-10),
-    color: "bg-emerald-600",
   },
   {
-    id: 12,
     title: "Set up blog layout",
     project: "Personal Blog",
     priority: "Low",
     status: "Completed",
     dueDate: day(-12),
-    color: "bg-emerald-600",
   },
 ];
+
+try {
+  await mongoose.connect(process.env.MONGODB_URI);
+  await Task.deleteMany({}); // WARNING: removes every task already in the database
+  const created = await Task.insertMany(tasks);
+  console.log(`Seeded ${created.length} tasks`);
+} finally {
+  await mongoose.disconnect();
+}

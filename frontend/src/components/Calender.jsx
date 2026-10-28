@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { tasks } from "../data/tasks";
 import { useTasks } from "../context/TasksContext";
+import { useProjects } from "../context/ProjectsContext";
 
 // 'YYYY-MM-DD'  LOCAL timezone
 const toKey = (date) => date.toLocaleDateString("en-CA");
@@ -17,6 +18,10 @@ function Calendar() {
   const [weekStart, setWeekStart] = useState(() => getMonday(new Date()));
   const todayKey = toKey(new Date());
   const { tasks } = useTasks();
+
+  const { projects } = useProjects();
+  const colorOf = (task) =>
+    projects.find((p) => p.title === task.project)?.color ?? "bg-primary";
 
   const days = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(weekStart);
@@ -92,7 +97,7 @@ function Calendar() {
                 {dayTasks.map((t) => (
                   <div
                     key={t.id}
-                    className={`rounded-[10px] px-2.5 py-2 text-white ${t.color}`}
+                    className={`rounded-[10px] px-2.5 py-2 text-white ${colorOf(t)}`}
                   >
                     <p className="text-xs font-semibold">{t.title}</p>
                     <p className="text-[11px] opacity-80">{t.project}</p>
