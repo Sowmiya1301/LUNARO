@@ -21,9 +21,9 @@ function Dashboard() {
   const counts = {
     total: tasks.length,
     pending: tasks.filter((t) => t.status === "Pending").length,
-    progrprogress: tasks.filter((t) => t.status === "In Progress").length,
+    progress: tasks.filter((t) => t.status === "In Progress").length,
     overdue: tasks.filter(
-      (t) => t.status !== "Completed" && t.dueDate < toKey(),
+      (t) => t.status !== "Completed" && t.dueDate && t.dueDate < toKey(),
     ).length,
     completed: tasks.filter((t) => t.status === "Completed").length,
   };
@@ -90,10 +90,7 @@ function Dashboard() {
       <div>
         <Calendar />
       </div>
-      {projects.slice(0, 4).map((project) => (
-        <ProjectCard key={project.id} project={project} />
-      ))}
-      ...
+
       {showProjectModal && (
         <ProjectModal onClose={() => setShowProjectModal(false)} />
       )}

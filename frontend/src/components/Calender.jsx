@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { tasks } from "../data/tasks";
 import { useTasks } from "../context/TasksContext";
 import { useProjects } from "../context/ProjectsContext";
 

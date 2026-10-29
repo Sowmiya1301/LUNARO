@@ -43,16 +43,16 @@ function Select({ options, placeholder, ...props }) {
 
 function TaskModel({ onClose, defaultDate = "", task = null }) {
   const { projects } = useProjects();
-
+  const { addTask, updateTask } = useTasks();
   const isEdit = Boolean(task);
+
   const [form, setForm] = useState(
     task ? fromTask(task) : { ...emptyForm, dueDate: defaultDate },
   );
   const [error, setError] = useState("");
-  const { addTask, updateTask } = useTasks();
   const [saving, setSaving] = useState(false);
 
-  //   close if click esc key
+  // close with the Escape key
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -61,6 +61,24 @@ function TaskModel({ onClose, defaultDate = "", task = null }) {
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!form.title.trim()) {
+      setError("Task title is required");
+      return;
+    }
+    setSaving(true);
+    try {
+      const data = { ...form, project: form.project || "No project" };
+      if (isEdit) await updateTask(task.id, data);
+      else await addTask(data);
+      onClose();
+    } catch (err) {
+      setError(err.message);
+      setSaving(false);
+    }
   };
 
   return (
