@@ -1,14 +1,48 @@
 import "dotenv/config";
 import mongoose from "mongoose";
 import Task from "./models/Task.js";
+import Project from "./models/Project.js";
 
-// a date N days from today, as 'YYYY-MM-DD'
 const day = (offset) => {
   const d = new Date();
   d.setDate(d.getDate() + offset);
   return d.toLocaleDateString("en-CA");
 };
 
+const projects = [
+  {
+    title: "Task Management App",
+    description: "Plan, track and complete tasks across every project.",
+    color: "bg-primary",
+    dueDate: "2026-12-25",
+  },
+  {
+    title: "Portfolio Website",
+    description: "Personal portfolio built with React and Tailwind.",
+    color: "bg-neutral-950",
+    dueDate: "2026-11-12",
+  },
+  {
+    title: "Mobile App Redesign",
+    description: "New look and smoother flow for the mobile app.",
+    color: "bg-orange",
+    dueDate: "2027-01-30",
+  },
+  {
+    title: "Marketing Website",
+    description: "Landing page and campaign pages for launch.",
+    color: "bg-purple",
+    dueDate: "2026-11-05",
+  },
+  {
+    title: "Personal Blog",
+    description: "Weekly writing about learning to code.",
+    color: "bg-emerald-600",
+    dueDate: "2026-10-01",
+  },
+];
+
+// `project` is a project title here; it is swapped for the real id below
 const tasks = [
   {
     title: "Weekly Meeting",
@@ -105,9 +139,22 @@ const tasks = [
 
 try {
   await mongoose.connect(process.env.MONGODB_URI);
-  await Task.deleteMany({}); // WARNING: removes every task already in the database
-  const created = await Task.insertMany(tasks);
-  console.log(`Seeded ${created.length} tasks`);
+  // WARNING: removes every task and project already in the database
+  await Task.deleteMany({});
+  await Project.deleteMany({});
+  await Project.syncIndexes();
+
+  const createdProjects = await Project.insertMany(projects);
+  const idByTitle = Object.fromEntries(
+    createdProjects.map((p) => [p.title, p._id]),
+  );
+
+  const createdTasks = await Task.insertMany(
+    tasks.map((t) => ({ ...t, project: idByTitle[t.project] })),
+  );
+  console.log(
+    `Seeded ${createdProjects.length} projects and ${createdTasks.length} tasks`,
+  );
 } finally {
   await mongoose.disconnect();
 }

@@ -18,9 +18,8 @@ function Calendar() {
   const todayKey = toKey(new Date());
   const { tasks } = useTasks();
 
-  const { projects } = useProjects();
-  const colorOf = (task) =>
-    projects.find((p) => p.title === task.project)?.color ?? "bg-primary";
+  const { getProject } = useProjects();
+  const colorOf = (task) => getProject(task.project)?.color ?? "bg-primary";
 
   const days = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(weekStart);

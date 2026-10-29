@@ -1,12 +1,15 @@
 import { FiCheck, FiEdit2, FiTrash2 } from "react-icons/fi";
 import { formatDate, toKey } from "../utils/date";
 import { priorityStyle, statusStyle, ROW_GRID } from "../utils/taskStyles";
+import { useProjects } from "../context/ProjectsContext";
 
 function TaskRow({ task, onToggle, onEdit, onDelete }) {
   const done = task.status === "Completed";
   const overdue = !done && task.dueDate && task.dueDate < toKey();
   const isToday = task.dueDate === toKey();
   const status = statusStyle[task.status];
+  const { getProject } = useProjects();
+  const projectName = getProject(task.project)?.title ?? "No project";
 
   return (
     <div className={`${ROW_GRID}  h-16 border-b border-line last:border-b-0`}>
@@ -29,7 +32,7 @@ function TaskRow({ task, onToggle, onEdit, onDelete }) {
           {task.title}
         </p>
         <p className="truncate text-xs font-medium text-ink-muted">
-          {task.project}
+          {task.projectName}
         </p>
       </div>
 

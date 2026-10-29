@@ -4,7 +4,11 @@ const taskSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true, maxlength: 120 },
     description: { type: String, default: "", trim: true },
-    project: { type: String, default: "No project" }, // becomes a real reference on Day 5
+    project: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Project",
+      default: null,
+    },
     priority: {
       type: String,
       enum: ["Low", "Medium", "High"],

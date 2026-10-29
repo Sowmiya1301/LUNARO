@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FiChevronDown, FiX } from "react-icons/fi";
+import { FiChevronDown } from "react-icons/fi";
 import { useTasks } from "../context/TasksContext";
 import { useProjects } from "../context/ProjectsContext";
 import { Field, inputClass } from "./FormParts";
@@ -16,7 +16,7 @@ const emptyForm = {
 const fromTask = (t) => ({
   title: t.title,
   description: t.description || "",
-  project: t.project === "No project" ? "" : t.project,
+  project: t.project || "",
   priority: t.priority,
   status: t.status,
   dueDate: t.dueDate,
@@ -27,11 +27,15 @@ function Select({ options, placeholder, ...props }) {
     <div className="relative">
       <select {...props} className={`${inputClass} appearance-none pr-10`}>
         {placeholder && <option value="">{placeholder}</option>}
-        {options.map((o) => (
-          <option key={o} value={o}>
-            {o}
-          </option>
-        ))}
+        {options.map((o) => {
+          const opt = typeof o === "string" ? { value: o, label: o } : o;
+
+          return (
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
+            </option>
+          );
+        })}
       </select>
       <FiChevronDown
         size={18}
@@ -65,15 +69,19 @@ function TaskModel({ onClose, defaultDate = "", task = null }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     if (!form.title.trim()) {
       setError("Task title is required");
       return;
     }
+
     setSaving(true);
     try {
-      const data = { ...form, project: form.project || "No project" };
+      const data = { ...form };
+
       if (isEdit) await updateTask(task.id, data);
       else await addTask(data);
+
       onClose();
     } catch (err) {
       setError(err.message);
@@ -105,9 +113,6 @@ function TaskModel({ onClose, defaultDate = "", task = null }) {
                 : "Fill in the details below to add a task."}
             </p>
           </div>
-          {/* <button className="flex h-10 w-10 items-center justify-center rounded-xl border border-line">
-            <FiX size={18} />
-          </button> */}
         </div>
 
         <Field label="Task Title" required>
@@ -120,7 +125,7 @@ function TaskModel({ onClose, defaultDate = "", task = null }) {
             className={inputClass}
           />
           {error && (
-            <span className="text-xs font-medium text-danger"> {error} </span>
+            <span className="text-xs font-medium text-danger">{error}</span>
           )}
         </Field>
 
@@ -142,9 +147,13 @@ function TaskModel({ onClose, defaultDate = "", task = null }) {
               value={form.project}
               onChange={handleChange}
               placeholder="Select Project"
-              options={projects.map((p) => p.title)}
+              options={projects.map((p) => ({
+                value: p.id,
+                label: p.title,
+              }))}
             />
           </Field>
+
           <Field label="Due Date">
             <input
               type="date"
@@ -154,6 +163,7 @@ function TaskModel({ onClose, defaultDate = "", task = null }) {
               className={inputClass}
             />
           </Field>
+
           <Field label="Priority">
             <Select
               name="priority"
@@ -162,6 +172,7 @@ function TaskModel({ onClose, defaultDate = "", task = null }) {
               options={["Low", "Medium", "High"]}
             />
           </Field>
+
           <Field label="Status">
             <Select
               name="status"
@@ -171,6 +182,7 @@ function TaskModel({ onClose, defaultDate = "", task = null }) {
             />
           </Field>
         </div>
+
         <div className="flex justify-end gap-3">
           <button
             type="button"
@@ -179,6 +191,7 @@ function TaskModel({ onClose, defaultDate = "", task = null }) {
           >
             Cancel
           </button>
+
           <button
             type="submit"
             disabled={saving}

@@ -3,9 +3,18 @@ import Sidebar from "../components/Sidebar";
 import Header from "../components/Header";
 import { FiX } from "react-icons/fi";
 import { useTasks } from "../context/TasksContext";
+import { useProjects } from "../context/ProjectsContext";
 
 function DashboardLayout() {
-  const { loading, loadError, reload, notice, setNotice } = useTasks();
+  const tasksCtx = useTasks();
+  const projectsCtx = useProjects();
+  const loading = tasksCtx.loading || projectsCtx.loading;
+  const loadError = tasksCtx.loadError || projectsCtx.loadError;
+  const { notice, setNotice } = tasksCtx;
+  const retry = () => {
+    tasksCtx.reload();
+    projectsCtx.reload();
+  };
   return (
     <div className="flex min-h-screen bg-app">
       <Sidebar />
@@ -18,7 +27,7 @@ function DashboardLayout() {
               className="mb-4 flex items-center justify-between rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-danger"
             >
               <span>{notice}</span>
-              <button onClick={() => setNotice("")} aria-label="Dismiss">
+              <button onClick={retry} aria-label="Dismiss">
                 <FiX size={16} />
               </button>
             </div>

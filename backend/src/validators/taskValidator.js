@@ -1,7 +1,8 @@
+import mongoose from "mongoose";
+
 const PRIORITIES = ["Low", "Medium", "High"];
 const STATUSES = ["Pending", "In Progress", "Completed"];
 
-// partial = true: used for updates, so only the fields that are sent are checked
 export function validateTask(body, { partial = false } = {}) {
   const errors = [];
   const data = {};
@@ -22,13 +23,15 @@ export function validateTask(body, { partial = false } = {}) {
     errors.push("dueDate must look like 2026-10-25");
   }
 
-  for (const key of [
-    "description",
-    "project",
-    "priority",
-    "status",
-    "dueDate",
-  ]) {
+  // project is a project id, or empty/null for "no project"
+  if (body.project !== undefined) {
+    if (body.project && !mongoose.isValidObjectId(body.project)) {
+      errors.push("project must be a valid id");
+    }
+    data.project = body.project || null;
+  }
+
+  for (const key of ["description", "priority", "status", "dueDate"]) {
     if (body[key] !== undefined) data[key] = body[key];
   }
 

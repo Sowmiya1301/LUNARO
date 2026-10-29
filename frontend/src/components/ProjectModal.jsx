@@ -25,6 +25,7 @@ function ProjectModal({ onClose, project = null }) {
       : emptyForm,
   );
   const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
@@ -35,7 +36,7 @@ function ProjectModal({ onClose, project = null }) {
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const title = form.title.trim();
     if (!title) {
@@ -50,12 +51,17 @@ function ProjectModal({ onClose, project = null }) {
       setError("A project with this name already exists");
       return;
     }
-    const data = { ...form, title };
-    if (isEdit) updateProject(project.id, data);
-    else addProject(data);
-    onClose();
+    setSaving(true);
+    try {
+      const data = { ...form, title };
+      if (isEdit) await updateProject(project.id, data);
+      else await addProject(data);
+      onClose();
+    } catch (err) {
+      setError(err.message);
+      setSaving(false);
+    }
   };
-
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-4"
@@ -158,9 +164,10 @@ function ProjectModal({ onClose, project = null }) {
           </button>
           <button
             type="submit"
+            disabled={saving}
             className="rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white hover:opacity-90"
           >
-            {isEdit ? "Save Changes" : "Create Project"}
+            {saving ? "Saving..." : isEdit ? "Save Changes" : "Create Project"}
           </button>
         </div>
       </form>

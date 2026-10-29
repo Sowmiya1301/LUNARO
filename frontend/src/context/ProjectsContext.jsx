@@ -1,35 +1,67 @@
-import { createContext, useContext, useState } from "react";
-import { projects as initialProjects } from "../data/projects";
+import { createContext, useContext, useEffect, useState } from "react";
+import * as projectApi from "../services/projectService";
 import { useTasks } from "./TasksContext";
 
 const ProjectsContext = createContext(null);
 
 export function ProjectsProvider({ children }) {
-  const [projects, setProjects] = useState(initialProjects);
-  const { tasks, renameTaskProject } = useTasks();
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
+  const { tasks, setNotice, clearTaskProject } = useTasks();
 
-  const addProject = (form) =>
-    setProjects((prev) => [...prev, { id: Date.now(), ...form }]);
+  useEffect(() => {
+    let ignore = false;
+    projectApi
+      .getProjects()
+      .then((data) => {
+        if (!ignore) setProjects(data);
+      })
+      .catch((err) => {
+        if (!ignore) setLoadError(err.message);
+      })
+      .finally(() => {
+        if (!ignore) setLoading(false);
+      });
+    return () => {
+      ignore = true;
+    };
+  }, [reloadKey]);
 
-  const updateProject = (id, changes) => {
-    const old = projects.find((p) => p.id === id);
-    if (old && changes.title && changes.title !== old.title) {
-      renameTaskProject(old.title, changes.title);
+  const reload = () => {
+    setLoading(true);
+    setLoadError("");
+    setReloadKey((k) => k + 1);
+  };
+
+  // create / update throw on failure, so the modal can show the message
+  const addProject = async (form) => {
+    const project = await projectApi.createProject(form);
+    setProjects((prev) => [...prev, project]);
+  };
+
+  const updateProject = async (id, changes) => {
+    const project = await projectApi.updateProject(id, changes);
+    setProjects((prev) => prev.map((p) => (p.id === id ? project : p)));
+  };
+
+  const deleteProject = async (id) => {
+    try {
+      await projectApi.deleteProject(id);
+      setProjects((prev) => prev.filter((p) => p.id !== id));
+      clearTaskProject(id);
+    } catch (err) {
+      setNotice(err.message);
     }
-    setProjects((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, ...changes } : p)),
-    );
   };
 
-  const deleteProject = (id) => {
-    const old = projects.find((p) => p.id === id);
-    if (old) renameTaskProject(old.title, "No project");
-    setProjects((prev) => prev.filter((p) => p.id !== id));
-  };
+  // tasks only store a project id; this finds the project it points to
+  const getProject = (id) => projects.find((p) => p.id === id) ?? null;
 
-  // numbers are derived from the tasks, never stored
+  // the numbers are derived from the tasks, never stored
   const getStats = (project) => {
-    const mine = tasks.filter((t) => t.project === project.title);
+    const mine = tasks.filter((t) => t.project === project.id);
     const done = mine.filter((t) => t.status === "Completed").length;
     const total = mine.length;
     return {
@@ -41,7 +73,17 @@ export function ProjectsProvider({ children }) {
 
   return (
     <ProjectsContext.Provider
-      value={{ projects, addProject, updateProject, deleteProject, getStats }}
+      value={{
+        projects,
+        loading,
+        loadError,
+        reload,
+        addProject,
+        updateProject,
+        deleteProject,
+        getProject,
+        getStats,
+      }}
     >
       {children}
     </ProjectsContext.Provider>

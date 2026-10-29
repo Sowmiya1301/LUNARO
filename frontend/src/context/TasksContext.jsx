@@ -69,10 +69,9 @@ export function TasksProvider({ children }) {
     }
   };
 
-  // Local only for now. Projects move to the database on Day 5.
-  const renameTaskProject = (oldName, newName) =>
+  const clearTaskProject = (projectId) =>
     setTasks((prev) =>
-      prev.map((t) => (t.project === oldName ? { ...t, project: newName } : t)),
+      prev.map((t) => (t.project === projectId ? { ...t, project: null } : t)),
     );
 
   const todayTasks = tasks.filter((t) => t.dueDate === toKey());
@@ -91,7 +90,7 @@ export function TasksProvider({ children }) {
         updateTask,
         toggleTask,
         deleteTask,
-        renameTaskProject,
+        clearTaskProject,
       }}
     >
       {children}
