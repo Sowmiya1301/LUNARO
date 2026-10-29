@@ -1,4 +1,5 @@
 import { FiCheck, FiClock } from "react-icons/fi";
+import { useProjects } from "../context/ProjectsContext";
 
 const priorityStyle = {
   High: "bg-red-100 text-red-600",
@@ -8,6 +9,8 @@ const priorityStyle = {
 
 function TaskItem({ task, onToggle }) {
   const done = task.status === "Completed";
+  const { getProject } = useProjects();
+  const projectName = getProject(task.project)?.title ?? "No project";
 
   return (
     <div className="flex items-center gap-3 rounded-[14px] border border-line bg-white p-3.5">
@@ -29,7 +32,7 @@ function TaskItem({ task, onToggle }) {
         >
           {task.title}
         </p>
-        <p className="text-xs font-medium text-ink-muted">{task.project}</p>
+        <p className="text-xs font-medium text-ink-muted">{projectName}</p>
         <div className="mt-1 flex items-center gap-2">
           <span
             className={`rounded-lg px-2 py-0.5 text-[11px] font-semibold ${priorityStyle[task.priority]}`}
