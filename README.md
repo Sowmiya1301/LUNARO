@@ -143,27 +143,6 @@ node --input-type=module -e "import {randomBytes} from 'crypto'; console.log(ran
 
 While developing, if the email is not set up, the reset code is printed in the backend terminal.
 
-## Useful commands
-
-### Backend (`backend/`)
-
-| Command                                | What it does                                                                                    |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `npm run dev`                          | Start the API and restart when files change                                                     |
-| `npm start`                            | Start the API once                                                                              |
-| `npm run seed -- you@example.com`      | Add sample projects and tasks to that account. **It deletes that account's current data first** |
-| `npm run clear -- you@example.com`     | Delete all projects and tasks of that account                                                   |
-| `npm run mail-test -- you@example.com` | Send a test email                                                                               |
-
-### Frontend (`frontend/`)
-
-| Command           | What it does                 |
-| ----------------- | ---------------------------- |
-| `npm run dev`     | Start the app in development |
-| `npm run build`   | Make the production build    |
-| `npm run preview` | Preview the production build |
-| `npm run lint`    | Check the code for problems  |
-
 ## API
 
 Everything except `auth` and `health` needs a logged-in user (the login cookie).
