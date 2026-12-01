@@ -5,6 +5,9 @@ export function notFound(req, res) {
 }
 
 export function errorHandler(err, req, res, next) {
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({ message: "Request body is not valid JSON" });
+  }
   if (err.name === "CastError") {
     return res.status(400).json({ message: "Invalid id" });
   }
@@ -15,12 +18,20 @@ export function errorHandler(err, req, res, next) {
     });
   }
   if (err.code === 11000) {
-    return res
-      .status(409)
-      .json({ message: "A project with this name already exists" });
+    const message = err.keyPattern?.email
+      ? "An account with this email already exists"
+      : err.keyPattern?.title
+        ? "A project with this name already exists"
+        : "That record already exists";
+    return res.status(409).json({ message });
   }
+
   console.error(err);
-  res
-    .status(err.status || 500)
-    .json({ message: err.message || "Something went wrong" });
+  const status = err.status || 500;
+  // in production never leak internal error text
+  const message =
+    status === 500 && process.env.NODE_ENV === "production"
+      ? "Something went wrong"
+      : err.message || "Something went wrong";
+  res.status(status).json({ message });
 }

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { FiPlus, FiSearch } from "react-icons/fi";
+import { FiPlus, FiSearch, FiList } from "react-icons/fi";
+import EmptyState from "../components/EmptyState";
 import { useTasks } from "../context/TasksContext";
 import { useProjects } from "../context/ProjectsContext";
 import { toKey } from "../utils/date";
@@ -13,7 +14,6 @@ const TABS = ["All", "Pending", "In Progress", "Completed", "Overdue"];
 
 function AllTasks() {
   const { projects } = useProjects();
-
   const { tasks, toggleTask, deleteTask } = useTasks();
 
   // the user's choices (this is all we store)
@@ -92,7 +92,7 @@ function AllTasks() {
         <div>
           <h2 className="text-[26px] font-extrabold text-ink">All Tasks</h2>
           <p className="mt-1 text-sm font-medium text-ink-muted">
-            {tasks.length} tasks in total
+            {tasks.length} {tasks.length === 1 ? "task" : "tasks"} in total
           </p>
         </div>
         <button
@@ -104,111 +104,130 @@ function AllTasks() {
         </button>
       </div>
 
-      {/* status tabs */}
-      <div className="flex flex-wrap gap-2">
-        {TABS.map((t) => (
-          <button
-            key={t}
-            onClick={() => setTab(t)}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2 text-[13px] ${
-              tab === t
-                ? "bg-primary-soft font-semibold text-primary"
-                : "border border-line bg-white font-medium text-ink-muted"
-            }`}
-          >
-            {t}
-            <span
-              className={`rounded-lg px-1.5 text-[11px] font-bold ${
-                tab === t
-                  ? "bg-primary text-white"
-                  : t === "Overdue"
-                    ? "bg-red-100 text-red-600"
-                    : "bg-[#eef0f4] text-slate-600"
-              }`}
+      {tasks.length === 0 ? (
+        <EmptyState
+          icon={FiList}
+          title="No tasks yet"
+          text="Create your first task to start planning your work."
+          action={
+            <button
+              onClick={() => setCreating(true)}
+              className="mt-1 flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white"
             >
-              {counts[t]}
-            </span>
-          </button>
-        ))}
-      </div>
+              <FiPlus size={16} />
+              New Task
+            </button>
+          }
+        />
+      ) : (
+        <>
+          {/* status tabs */}
+          <div className="flex flex-wrap gap-2">
+            {TABS.map((t) => (
+              <button
+                key={t}
+                onClick={() => setTab(t)}
+                className={`flex items-center gap-2 rounded-xl px-4 py-2 text-[13px] ${
+                  tab === t
+                    ? "bg-primary-soft font-semibold text-primary"
+                    : "border border-line bg-white font-medium text-ink-muted"
+                }`}
+              >
+                {t}
+                <span
+                  className={`rounded-lg px-1.5 text-[11px] font-bold ${
+                    tab === t
+                      ? "bg-primary text-white"
+                      : t === "Overdue"
+                        ? "bg-red-100 text-red-600"
+                        : "bg-[#eef0f4] text-slate-600"
+                  }`}
+                >
+                  {counts[t]}
+                </span>
+              </button>
+            ))}
+          </div>
 
-      {/* filters */}
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="flex h-11 w-[380px] max-w-full items-center gap-2.5 rounded-xl border border-line bg-white px-3.5">
-          <FiSearch size={18} className="text-ink-faint" />
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search tasks by title..."
-            className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-ink-faint"
-          />
-        </div>
+          {/* filters */}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex h-11 w-[380px] max-w-full items-center gap-2.5 rounded-xl border border-line bg-white px-3.5">
+              <FiSearch size={18} className="text-ink-faint" />
+              <input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search tasks by title..."
+                className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-ink-faint"
+              />
+            </div>
 
-        <FilterSelect value={priority} onChange={setPriority}>
-          <option value="All">All priorities</option>
-          <option value="High">High</option>
-          <option value="Medium">Medium</option>
-          <option value="Low">Low</option>
-        </FilterSelect>
+            <FilterSelect value={priority} onChange={setPriority}>
+              <option value="All">All priorities</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </FilterSelect>
 
-        <FilterSelect value={project} onChange={setProject}>
-          <option value="All">All projects</option>
-          {projects.map((p) => (
-            <option key={p.id} value={p.title}>
-              {p.title}
-            </option>
-          ))}
-        </FilterSelect>
+            <FilterSelect value={project} onChange={setProject}>
+              <option value="All">All projects</option>
+              {projects.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.title}
+                </option>
+              ))}
+            </FilterSelect>
 
-        <FilterSelect value={due} onChange={setDue}>
-          <option value="Any">Any due date</option>
-          <option value="Today">Today</option>
-          <option value="Week">Next 7 days</option>
-        </FilterSelect>
+            <FilterSelect value={due} onChange={setDue}>
+              <option value="Any">Any due date</option>
+              <option value="Today">Today</option>
+              <option value="Week">Next 7 days</option>
+            </FilterSelect>
 
-        {hasFilters && (
-          <button
-            onClick={clearAll}
-            className="ml-auto text-[13px] font-semibold text-primary"
-          >
-            Clear filters
-          </button>
-        )}
-      </div>
+            {hasFilters && (
+              <button
+                onClick={clearAll}
+                className="ml-auto text-[13px] font-semibold text-primary"
+              >
+                Clear filters
+              </button>
+            )}
+          </div>
 
-      {/* table */}
-      <div className="overflow-hidden rounded-[20px] border border-line bg-white">
-        <div
-          className={`${ROW_GRID} h-11 bg-[#f8f9fc] text-[11px] font-semibold tracking-wider text-ink-faint`}
-        >
-          <span />
-          <span>TASK</span>
-          <span>PRIORITY</span>
-          <span>STATUS</span>
-          <span>DUE DATE</span>
-          <span>ACTIONS</span>
-        </div>
+          {/* table */}
+          <div className="overflow-hidden rounded-[20px] border border-line bg-white">
+            <div
+              className={`${ROW_GRID} h-11 bg-[#f8f9fc] text-[11px] font-semibold tracking-wider text-ink-faint`}
+            >
+              <span />
+              <span>TASK</span>
+              <span>PRIORITY</span>
+              <span>STATUS</span>
+              <span>DUE DATE</span>
+              <span>ACTIONS</span>
+            </div>
 
-        {visible.length === 0 ? (
-          <p className="py-16 text-center text-sm font-medium text-ink-muted">
-            No tasks match your filters.
-          </p>
-        ) : (
-          visible.map((task) => (
-            <TaskRow
-              key={task.id}
-              task={task}
-              onToggle={toggleTask}
-              onEdit={setEditing}
-              onDelete={setDeleting}
-            />
-          ))
-        )}
+            {visible.length === 0 ? (
+              <p className="py-16 text-center text-sm font-medium text-ink-muted">
+                No tasks match your filters.
+              </p>
+            ) : (
+              visible.map((task) => (
+                <TaskRow
+                  key={task.id}
+                  task={task}
+                  onToggle={toggleTask}
+                  onEdit={setEditing}
+                  onDelete={setDeleting}
+                />
+              ))
+            )}
 
-        <div className="border-t border-line px-6 py-3.5 text-[13px] font-medium text-ink-muted">
-          Showing {visible.length} of {tasks.length} tasks
-        </div>
-      </div>
+            <div className="border-t border-line px-6 py-3.5 text-[13px] font-medium text-ink-muted">
+              Showing {visible.length} of {tasks.length} tasks
+            </div>
+          </div>
+        </>
+      )}
 
       {creating && <TaskModal onClose={() => setCreating(false)} />}
       {editing && <TaskModal task={editing} onClose={() => setEditing(null)} />}

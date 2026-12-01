@@ -1,4 +1,4 @@
-import { FiCheckSquare, FiPlus } from "react-icons/fi";
+import { FiCheckSquare, FiPlus, FiFolder } from "react-icons/fi";
 import { stats } from "../data/stats";
 import StatCard from "../components/StatCard";
 import ProjectCard from "../components/ProjectCard";
@@ -10,6 +10,8 @@ import { toKey } from "../utils/date";
 import { useProjects } from "../context/ProjectsContext";
 import { Link } from "react-router-dom";
 import ProjectModal from "../components/ProjectModal";
+import { useAuth } from "../context/AuthContext";
+import EmptyState from "../components/EmptyState";
 
 function Dashboard() {
   const [showToday, setShowToday] = useState(false);
@@ -17,6 +19,12 @@ function Dashboard() {
 
   const { projects } = useProjects();
   const [showProjectModal, setShowProjectModal] = useState(false);
+
+  const { user } = useAuth();
+  const firstName = user.name.split(" ")[0];
+  const hour = new Date().getHours();
+  const greeting =
+    hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 
   const counts = {
     total: tasks.length,
@@ -35,10 +43,12 @@ function Dashboard() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-[26px] font-extrabold text-ink">
-            Good Morning, meow
+            {greeting}, {firstName}
           </h2>
           <p className="mt-1 text-sm font-medium text-ink-muted">
-            You have {openToday} tasks due today and {counts.overdue} overdue
+            {tasks.length === 0
+              ? "Add your first task to get started."
+              : `You have ${openToday} tasks due today and ${counts.overdue} overdue`}
           </p>
         </div>
         <button
@@ -46,15 +56,16 @@ function Dashboard() {
           onClick={() => setShowToday(true)}
         >
           <FiCheckSquare size={18} className="text-white" />
-          {/*Today's Task */}
           Today&apos;s Task
         </button>
       </div>
+
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-5">
         {stats.map((stat) => (
           <StatCard key={stat.id} {...stat} value={counts[stat.id]} />
         ))}
       </div>
+
       <section>
         <div className="mb-3.5 flex items-center justify-between">
           <div>
@@ -68,7 +79,7 @@ function Dashboard() {
           <div className="flex items-center gap-4">
             <Link
               to="/projects"
-              className="text-[13px] font-semibold text-primary"
+              className="flex items-center gap-1.5 rounded-xl bg-primary-soft px-4 py-2.5 text-sm font-semibold text-primary"
             >
               View all
             </Link>
@@ -81,12 +92,31 @@ function Dashboard() {
             </button>
           </div>
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {projects.slice(0, 4).map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
+
+        {projects.length === 0 ? (
+          <EmptyState
+            icon={FiFolder}
+            title="No projects yet"
+            text="Projects group related tasks and track their progress."
+            action={
+              <button
+                onClick={() => setShowProjectModal(true)}
+                className="mt-1 flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white"
+              >
+                <FiPlus size={16} />
+                Create project
+              </button>
+            }
+          />
+        ) : (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {projects.slice(0, 4).map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        )}
       </section>
+
       <div>
         <Calendar />
       </div>

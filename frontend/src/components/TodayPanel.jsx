@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { FiX, FiCheckCircle } from "react-icons/fi";
 import { useTasks } from "../context/TasksContext";
 import TaskItem from "./TaskItem";
-import Calendar from "./Calender";
 
 function TodayPanel({ onClose }) {
   const { todayTasks, toggleTask } = useTasks();
@@ -53,10 +52,28 @@ function TodayPanel({ onClose }) {
 
         <div className="flex flex-1 flex-col gap-2.5 overflow-y-auto p-6">
           {openTasks.length === 0 ? (
-            <div className="mt-16 flex flex-col items-center gap-3 text-center text-ink-muted">
-              <FiCheckCircle size={40} className="text-success" />
-              <p className="text-sm font-semibold">All done for today!</p>
-            </div>
+            todayTasks.length === 0 ? (
+              <div className="mt-16 flex flex-col items-center gap-3 text-center">
+                <p className="text-sm font-semibold text-ink">
+                  Nothing due today
+                </p>
+                <p className="max-w-[260px] text-sm font-medium text-ink-muted">
+                  Tasks with today&apos;s due date will appear here.
+                </p>
+                <Link
+                  to="/tasks"
+                  onClick={onClose}
+                  className="mt-1 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white"
+                >
+                  Add a task
+                </Link>
+              </div>
+            ) : (
+              <div className="mt-16 flex flex-col items-center gap-3 text-center text-ink-muted">
+                <FiCheckCircle size={40} className="text-success" />
+                <p className="text-sm font-semibold">All done for today!</p>
+              </div>
+            )
           ) : (
             openTasks.map((task) => (
               <TaskItem key={task.id} task={task} onToggle={toggleTask} />

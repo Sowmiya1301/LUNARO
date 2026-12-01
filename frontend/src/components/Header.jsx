@@ -1,8 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { FiSearch, FiBell, FiPlus, FiChevronDown } from "react-icons/fi";
+import { useAuth } from "../context/AuthContext";
 
 function Header() {
   const [now, setNow] = useState(new Date());
+  const { user } = useAuth();
+  const initials = user.name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join("");
 
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 60000);
@@ -51,11 +59,11 @@ function Header() {
       {/* Profile */}
       <div className="flex items-center gap-2.5">
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white">
-          MP
+          {initials}
         </div>
         <div className="leading-tight">
-          <p className="text-sm font-semibold text-ink">Miya Perera</p>
-          <p className="text-xs text-ink-muted">Developer</p>
+          <p className="text-sm font-semibold text-ink"> {user.name} </p>
+          <p className="text-xs text-ink-muted"> {user.email} </p>
         </div>
         <FiChevronDown size={18} className="text-ink-muted" />
       </div>

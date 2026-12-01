@@ -6,9 +6,12 @@ const PORT = process.env.PORT || 5000;
 
 try {
   await connectDB();
-  app.listen(PORT, () => {
+  const server = app.listen(PORT, () => {
     console.log(`LUNARO API running on http://localhost:${PORT}`);
   });
+  // keep idle connections open longer than any proxy in front of the server
+  server.keepAliveTimeout = 65_000;
+  server.headersTimeout = 66_000;
 } catch (err) {
   console.error("Failed to start server:", err.message);
   process.exit(1);

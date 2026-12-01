@@ -14,6 +14,11 @@ export function validateProject(body, { partial = false } = {}) {
     const title = typeof body.title === "string" ? body.title.trim() : "";
     if (!title) errors.push("title is required");
     data.title = title;
+    if (data.title && data.title.length > 80)
+      errors.push("title must be 80 characters or fewer");
+    if (typeof body.description === "string" && body.description.length > 300) {
+      errors.push("description must be 300 characters or fewer");
+    }
   }
   if (body.color !== undefined && !COLORS.includes(body.color)) {
     errors.push("color is not one of the allowed colors");

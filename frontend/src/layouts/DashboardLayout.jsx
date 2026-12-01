@@ -37,7 +37,7 @@ function DashboardLayout() {
             <div className="mt-16 flex flex-col items-center gap-3 text-center">
               <p className="text-sm font-semibold text-danger">{loadError}</p>
               <button
-                onClick={reload}
+                onClick={retry}
                 className="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white"
               >
                 Try again

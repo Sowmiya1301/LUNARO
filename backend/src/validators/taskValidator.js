@@ -10,6 +10,8 @@ export function validateTask(body, { partial = false } = {}) {
   if (!partial || body.title !== undefined) {
     const title = typeof body.title === "string" ? body.title.trim() : "";
     if (!title) errors.push("title is required");
+    if (data.title && data.title.length > 120)
+      errors.push("title must be 120 characters or fewer");
     data.title = title;
   }
 

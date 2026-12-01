@@ -1,26 +1,28 @@
 import { useState } from "react";
-import { FiPlus } from "react-icons/fi";
+import { FiPlus, FiCheckSquare } from "react-icons/fi";
 import { useTasks } from "../context/TasksContext";
 import { toKey } from "../utils/date";
-import TaskItem from "../components/TaskItem";
+import { ROW_GRID } from "../utils/taskStyles";
+import EmptyState from "../components/EmptyState";
+import TaskRow from "../components/TaskRow";
 import TaskModal from "../components/TaskModel";
-
-const FILTERS = ["All", "Open", "Done"];
-const isDone = (t) => t.status === "Completed";
+import ConfirmDialog from "../components/ConfirmDialog";
 
 function TodayTasks() {
-  const { todayTasks, toggleTask } = useTasks();
-  const [filter, setFilter] = useState("All");
-  const [showModal, setShowModal] = useState(false);
+  const { todayTasks, toggleTask, deleteTask } = useTasks();
 
-  const counts = {
-    All: todayTasks.length,
-    Open: todayTasks.filter((t) => !isDone(t)).length,
-    Done: todayTasks.filter(isDone).length,
-  };
+  // which popup is open
+  const [creating, setCreating] = useState(false);
+  const [editing, setEditing] = useState(null);
+  const [deleting, setDeleting] = useState(null);
 
-  const visible = todayTasks.filter((t) =>
-    filter === "All" ? true : filter === "Open" ? !isDone(t) : isDone(t),
+  const isDone = (t) => t.status === "Completed";
+  const doneCount = todayTasks.filter(isDone).length;
+  const openCount = todayTasks.length - doneCount;
+
+  // open tasks first, finished ones at the bottom
+  const sorted = [...todayTasks].sort(
+    (a, b) => Number(isDone(a)) - Number(isDone(b)),
   );
 
   const dateLabel = new Date().toLocaleDateString("en-GB", {
@@ -30,56 +32,87 @@ function TodayTasks() {
   });
 
   return (
-    <div className="flex flex-col px-8 gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="flex flex-col gap-5 px-8">
+      {/* title */}
+      <div className="flex items-center justify-between">
         <div>
           <h2 className="text-[26px] font-extrabold text-ink">
             Today&apos;s Task
           </h2>
-          <p className="mt-1 text-sm font-medium text-ink-muted">{dateLabel}</p>
+          <p className="mt-1 text-sm font-medium text-ink-muted">
+            {/* {dateLabel} */}
+            {todayTasks.length > 0 &&
+              ` · ${openCount} open · ${doneCount} done`}
+          </p>
         </div>
-
-        <div className="flex items-center gap-3">
-          <div className="flex gap-1.5 rounded-xl bg-white p-1 ring-1 ring-line">
-            {FILTERS.map((f) => (
-              <button
-                key={f}
-                onClick={() => setFilter(f)}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] ${
-                  filter === f
-                    ? "bg-primary-soft font-semibold text-primary"
-                    : "font-medium text-ink-muted"
-                }`}
-              >
-                {f}
-                <span className="text-[11px] font-bold">{counts[f]}</span>
-              </button>
-            ))}
-          </div>
-          <button
-            onClick={() => setShowModal(true)}
-            className="flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90"
-          >
-            <FiPlus size={16} />
-            New Task
-          </button>
-        </div>
+        <button
+          onClick={() => setCreating(true)}
+          className="flex items-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white hover:opacity-90"
+        >
+          <FiPlus size={18} />
+          New Task
+        </button>
       </div>
 
-      {visible.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-line bg-white py-16 text-center text-sm font-medium text-ink-muted">
-          No tasks here yet.
-        </p>
+      {todayTasks.length === 0 ? (
+        <EmptyState
+          icon={FiCheckSquare}
+          title="Nothing planned for today"
+          text="Tasks with today's due date show up here."
+          action={
+            <button
+              onClick={() => setCreating(true)}
+              className="mt-1 flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white"
+            >
+              <FiPlus size={16} />
+              New Task
+            </button>
+          }
+        />
       ) : (
-        <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-          {visible.map((task) => (
-            <TaskItem key={task.id} task={task} onToggle={toggleTask} />
+        <div className="overflow-hidden rounded-[20px] border border-line bg-white">
+          <div
+            className={`${ROW_GRID} h-11 bg-[#f8f9fc] text-[11px] font-semibold tracking-wider text-ink-faint`}
+          >
+            <span />
+            <span>TASK</span>
+            <span>PRIORITY</span>
+            <span>STATUS</span>
+            <span>DUE DATE</span>
+            <span>ACTIONS</span>
+          </div>
+
+          {sorted.map((task) => (
+            <TaskRow
+              key={task.id}
+              task={task}
+              onToggle={toggleTask}
+              onEdit={setEditing}
+              onDelete={setDeleting}
+            />
           ))}
+
+          <div className="border-t border-line px-6 py-3.5 text-[13px] font-medium text-ink-muted">
+            {todayTasks.length} {todayTasks.length === 1 ? "task" : "tasks"} due
+            today
+          </div>
         </div>
       )}
 
-      {showModal && (
-        <TaskModal defaultDate={toKey()} onClose={() => setShowModal(false)} />
+      {creating && (
+        <TaskModal defaultDate={toKey()} onClose={() => setCreating(false)} />
+      )}
+      {editing && <TaskModal task={editing} onClose={() => setEditing(null)} />}
+      {deleting && (
+        <ConfirmDialog
+          title="Delete this task?"
+          message={`"${deleting.title}" will be removed permanently.`}
+          onCancel={() => setDeleting(null)}
+          onConfirm={() => {
+            deleteTask(deleting.id);
+            setDeleting(null);
+          }}
+        />
       )}
     </div>
   );
