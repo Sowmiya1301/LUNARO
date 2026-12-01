@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiMail, FiLock } from "react-icons/fi";
 import { useAuth } from "../context/AuthContext";
 import * as authApi from "../services/authService";
@@ -9,15 +9,33 @@ import AuthField from "../components/AuthFields";
 function Login() {
   const { setUser } = useAuth();
   const location = useLocation();
-  const notice = location.state?.notice; // e.g. "Password updated" after a reset
+  const navigate = useNavigate();
+
+  // read the message once (e.g. "Password updated") into this page's own state
+  const [notice, setNotice] = useState(location.state?.notice ?? "");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
+  // remove it from the browser history entry, so a refresh does not bring it back
+  useEffect(() => {
+    if (location.state?.notice) {
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [location, navigate]);
+
+  // hide it by itself after 5 seconds
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => setNotice(""), 5000);
+    return () => clearTimeout(timer);
+  }, [notice]);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setNotice("");
     if (!email.trim() || !password) {
       setError("Please enter your email and password");
       return;
