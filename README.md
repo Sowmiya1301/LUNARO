@@ -197,4 +197,4 @@ Everything except `auth` and `health` needs a logged-in user (the login cookie).
 
 ## Author
 
-Made by YOUR NAME.
+Made by Sowmiya
